@@ -11,6 +11,7 @@ bun add get-title-at-url
 
 The package has no runtime dependencies, so an install adds exactly one package. In an empty project, npm 11 prints:
 
+<!-- outputs: skip (npm's own output, with a timing; from a manual install on 2026-09-28, not the verification script) -->
 ```text
 added 1 package, and audited 2 packages in 432ms
 found 0 vulnerabilities

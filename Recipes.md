@@ -92,7 +92,7 @@ const fakeFetch = async url => pages.has(url)
   : new Response('', {status: 404, statusText: 'Not Found'});
 
 await getTitleAtUrl('https://shop.test/', {fetch: fakeFetch});
-//=> {title: 'Shop', url: 'https://shop.test/', status: 200}
+//=> { title: 'Shop', url: 'https://shop.test/', status: 200 }
 
 (await getTitleAtUrl('https://shop.test/gone', {fetch: fakeFetch})).error.message;
 //=> 'HTTP 404 Not Found'
