@@ -129,7 +129,20 @@ extractTitle(await response.text(), {clean: false});
 //=> 'Getting started | Acme Docs'
 ```
 
-`response.text()` always decodes as UTF-8, so this loses the package's charset detection. Pages in Shift_JIS, GBK, windows-1252 and other legacy encodings come out garbled this way; for those, decode the bytes with the right `TextDecoder` first, or accept the cleaned title from `getTitleAtUrl`.
+`response.text()` always decodes as UTF-8, so this loses the package's charset detection. Pages in Shift_JIS, GBK, windows-1252 and other legacy encodings come out garbled this way. For those, decode the body with a `TextDecoderStream` for the page's encoding:
+
+```js
+const response = await fetch('https://example.com/windows-1252');
+let html = '';
+for await (const chunk of response.body.pipeThrough(new TextDecoderStream('windows-1252'))) {
+  html += chunk;
+}
+
+extractTitle(html, {clean: false});
+//=> '“Curly” quotes – and € 5'
+```
+
+Node 20.20.2, 22.23.3, 24.13.0 and 24.18.0 all printed that. Avoid the shorter `new TextDecoder('windows-1252').decode(bytes)` for windows-1252. On Node 20.20.2 and 24.13.0 it decoded the bytes as latin1: the quotes, the dash and the euro sign came out as the control characters U+0093, U+0094, U+0096 and U+0080. Or skip the decoding and accept the cleaned title from `getTitleAtUrl`, which decodes windows-1252 itself and returned `“Curly” quotes` on all four.
 
 ## Through a proxy or with a custom agent
 

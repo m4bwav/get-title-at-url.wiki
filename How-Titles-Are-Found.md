@@ -46,7 +46,7 @@ Results from 3.0.0:
 | UTF-16LE with a byte order mark, `Content-Type: text/html` | `UTF-16 with a byte order mark` |
 | windows-1252 bytes 0x93 and 0x94, `charset=windows-1252` in the header | `“Curly” quotes` |
 
-windows-1252 (which is also what HTML means by `latin1`, `iso-8859-1` and `us-ascii`) is decoded by the package itself. Node's own `TextDecoder` turns the bytes 0x80 to 0x9F into control characters on Node 20 and some Node 22 and 24 releases, where they should be curly quotes, dashes and the euro sign. An encoding the runtime does not know falls back to UTF-8.
+windows-1252 (which is also what HTML means by `latin1`, `iso-8859-1` and `us-ascii`) is decoded by the package itself. Node's own `TextDecoder` turns the bytes 0x80 to 0x9F into control characters on Node 20 and some Node 22 and 24 releases, where they should be curly quotes, dashes and the euro sign. [Recipes](Recipes#keep-the-whole-title) shows a decoder that gave the right text on Node 20.20.2 and 24.13.0. An encoding the runtime does not know falls back to UTF-8.
 
 ## 5. Choosing the title
 
