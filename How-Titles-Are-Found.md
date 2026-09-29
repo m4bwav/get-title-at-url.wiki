@@ -46,7 +46,7 @@ Results from 3.0.0:
 | UTF-16LE with a byte order mark, `Content-Type: text/html` | `UTF-16 with a byte order mark` |
 | windows-1252 bytes 0x93 and 0x94, `charset=windows-1252` in the header | `“Curly” quotes` |
 
-windows-1252 (which is also what HTML means by `latin1`, `iso-8859-1` and `us-ascii`) is decoded by the package itself. Node's own `TextDecoder` turns the bytes 0x80 to 0x9F into control characters on Node 20 and some Node 22 and 24 releases, where they should be curly quotes, dashes and the euro sign. [Recipes](Recipes#keep-the-whole-title) shows a decoder that gave the right text on Node 20.20.2 and 24.13.0. An encoding the runtime does not know falls back to UTF-8.
+windows-1252 (which is also what HTML means by `latin1`, `iso-8859-1` and `us-ascii`) is decoded by the package itself. On some Node releases, a one-shot `new TextDecoder('windows-1252').decode(bytes)` turns the bytes 0x80 to 0x9F into control characters, where they should be curly quotes, dashes and the euro sign. A Latin-1 shortcut brought this into Node 20.18.3, 22.13.0 and 23.4.0; earlier releases decode correctly. The report is [nodejs/node#56542](https://github.com/nodejs/node/issues/56542). It was fixed in 22.22.1, 24.13.1 and 25.4.0 ([nodejs/node#60893](https://github.com/nodejs/node/pull/60893)); Node 20 never got the fix. Of the versions run for this wiki, 20.20.2 and 24.13.0 gave the control characters, and 22.23.3 and 24.18.0 gave the right text. [Recipes](Recipes#keep-the-whole-title) shows a streaming decoder that gave the right text on all four. An encoding the runtime does not know falls back to UTF-8.
 
 ## 5. Choosing the title
 

@@ -146,16 +146,22 @@ Node 20.20.2, 22.23.3, 24.13.0 and 24.18.0 all printed that. Avoid the shorter `
 
 ## Through a proxy or with a custom agent
 
-`options.fetch` is the hook. With undici's `ProxyAgent` (a separate package; not tested here):
+`options.fetch` is the hook. With undici's `ProxyAgent` (a separate package, `npm install undici`), take `fetch` from undici as well:
 
+<!-- outputs: node>=22 -->
 ```js
-import {ProxyAgent} from 'undici';
+import {fetch, ProxyAgent} from 'undici';
 
 const dispatcher = new ProxyAgent('http://proxy.internal:3128');
 await getTitleAtUrl('https://example.com/', {
   fetch: (url, init) => fetch(url, {...init, dispatcher}),
 });
+//=> { title: 'Example Domain', url: 'https://example.com/', status: 200 }
 ```
+
+That result came through a local forward proxy standing in for `proxy.internal`, on 2026-09-29. It ran with undici 8.11.2 (what `npm install undici` installed that day) on Node 22.23.3 and 24.18.0. undici 8 needs Node 22.19 or newer: on Node 20.20.2, importing it threw `TypeError: webidl.util.markAsUncloneable is not a function`. On Node 20, install `undici@7`; 7.30.0 gave the same result on Node 20.20.2, 22.23.3 and 24.18.0. Only an `http:` page was fetched through the proxy; `https:` through a proxy was not tested.
+
+Do not pass undici 8's `ProxyAgent` to Node's built-in `fetch`, as this page did before 2026-09-29. Node's `fetch` runs on its own, older copy of undici (7.28.0 in Node 24.18.0, 6.28.1 in Node 22.23.3). With undici 8's agent, every call came back as `NETWORK_ERROR` with the message `Request failed: fetch failed (invalid onRequestStart method)`. undici 7's `ProxyAgent` did work with the built-in `fetch` on all three Node versions.
 
 Keep the `init` the package passes (headers, signal, `redirect: 'follow'`), or timeouts and the default headers stop working.
 
