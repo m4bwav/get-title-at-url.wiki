@@ -1,5 +1,3 @@
-# API reference
-
 The package exports three values and five types, the same from `import` and `require`. This page describes 3.0.0. The "Since" column says which version introduced each item; everything but the default export is new in 3.0.0 ([Versions and upgrading](Versions-and-Upgrading)).
 
 | Export | Kind | Since |

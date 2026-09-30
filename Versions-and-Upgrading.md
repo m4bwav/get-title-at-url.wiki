@@ -1,5 +1,3 @@
-# Versions and upgrading
-
 Every release, from the npm registry's publish dates, and what changes for callers when moving to 3.0.0. The [CHANGELOG](https://github.com/m4bwav/get-title-at-url/blob/master/CHANGELOG.md) has the full list of changes.
 
 ## Releases

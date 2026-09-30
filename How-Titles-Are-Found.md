@@ -1,5 +1,3 @@
-# How titles are found
-
 What `getTitleAtUrl` does between the URL and the title, in order, and what it refuses. Each rule has an example produced by 3.0.0; the pages were served by a local test server shown as `https://example.com/`.
 
 ## 1. The request

@@ -1,5 +1,3 @@
-# Commands
-
 The package installs one command, `get-title-at-url`. Run it without installing:
 
 ```sh

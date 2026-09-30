@@ -1,5 +1,3 @@
-# FAQ
-
 ## Can I call it from a web page in the browser?
 
 Only for sites that allow it. A browser lets a page read another site's HTML only when that site sends CORS headers permitting it, and most sites do not, so `fetch` fails and you get `NETWORK_ERROR`. That is what the 2018 report about yahoo.com was ([issue #3](https://github.com/m4bwav/get-title-at-url/issues/3)): the error was the browser's "No 'Access-Control-Allow-Origin' header", not the package. Fetch the page on your server and call `extractTitle` on the HTML ([Recipes](Recipes#in-a-browser)).

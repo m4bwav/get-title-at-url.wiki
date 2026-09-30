@@ -1,5 +1,3 @@
-# Development
-
 The repository is https://github.com/m4bwav/get-title-at-url, default branch `master`. Rules for contributors and AI agents alike are in [AGENTS.md](https://github.com/m4bwav/get-title-at-url/blob/master/AGENTS.md); the maintainer's notes, decisions and plans are under [ai-docs/](https://github.com/m4bwav/get-title-at-url/tree/master/ai-docs).
 
 ## Layout

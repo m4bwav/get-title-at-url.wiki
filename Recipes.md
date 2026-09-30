@@ -1,5 +1,3 @@
-# Recipes
-
 Each recipe below ran against get-title-at-url 3.0.0 from npm, with a local test server shown as `https://example.com/`, unless it says "not tested".
 
 ## Many URLs, a few at a time
