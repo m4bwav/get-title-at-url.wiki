@@ -55,9 +55,11 @@ Every output on this wiki comes from a script that installs the published packag
 
 ```sh
 npm init -y
-npm install get-title-at-url@3.0.0 typescript@6
+npm install get-title-at-url@3.0.0 typescript typescript6@npm:typescript@6 undici undici7@npm:undici@7
 node wiki-verify.mjs > wiki-verify.out.txt
 ```
+
+`typescript` and `undici` install their current releases: TypeScript 7.0.2 and undici 8.11.2 on 2026-09-30. The aliases put TypeScript 6 and undici 7 beside them, so the script runs the TypeScript examples and the proxy recipe with both majors.
 
 For the old-version cases, install 2.0.0 and 1.1.8 in two more folders and pass them as `V2=<folder>` and `V1=<folder>`.
 

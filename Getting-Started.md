@@ -73,7 +73,7 @@ if (result.error) {
 }
 ```
 
-This file compiles with no errors under TypeScript 6 with `--strict --module nodenext --moduleResolution nodenext`. Exported types: `GetTitleOptions`, `GetTitleResult`, `GetTitleErrorCode`, `GetTitleErrorDetails` and `ExtractTitleOptions`.
+This file compiles with no errors with `--strict --module nodenext --moduleResolution nodenext`. On 2026-09-30 it did so under TypeScript 7.0.2 (what `npm install typescript` gave) and TypeScript 6.0.3, on Node 20.20.2, 22.23.3 and 24.18.0. Exported types: `GetTitleOptions`, `GetTitleResult`, `GetTitleErrorCode`, `GetTitleErrorDetails` and `ExtractTitleOptions`.
 
 ## Deno
 
