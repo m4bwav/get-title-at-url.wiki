@@ -1,1 +1,1 @@
-This wiki describes get-title-at-url 3.0.0 and was last updated on 2026-09-30. The package is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/get-title-at-url/issues).
+This wiki describes get-title-at-url 3.0.0 and was last updated on 2026-09-30. The package is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/get-title-at-url/issues). On npm: [get-title-at-url](https://www.npmjs.com/package/get-title-at-url).
